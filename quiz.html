@@ -1,0 +1,23 @@
+<html>
+    <body >
+        <h1>QUIZ</h1>
+        <form name="myform" onsubmit="return false;">
+            <p>How many alphabets are there in English?</p>
+            <input type="text" name="ans" placeholder = "Enter your answer here">
+            <input type="submit" value="Submit" onclick="validate()">
+        </form>
+        <b><div id="result" style="margin-top: 10px;"></div>
+        <script>
+            function validate() {
+                let form = document.forms['myform'];
+                let ans = form['ans'].value;
+                let resultDiv = document.getElementById('result');
+                if (ans == 26) {
+                    resultDiv.innerHTML = "Correct!!!";
+                } else {
+                    resultDiv.innerHTML = "Incorrect!!.The correct answer is 26";
+                }
+            }
+        </script>
+    </body>
+</html>

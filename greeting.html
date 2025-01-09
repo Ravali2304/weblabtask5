@@ -1,0 +1,22 @@
+<html>
+    <body>
+        <h1 align = "center">
+            <script>
+                let date = new Date();
+                let hour = date.getHours();;
+                if(hour<5 || hour>=21){
+                    document.write("Good Night");
+                }
+                else if (hour >=5 && hour<12){
+                    document.write("Good Morning");
+                }
+                else if(hour>=12 && hour<17){
+                    document.write("Good Afternoon");
+                }
+                else{
+                    document.write("Good Evening");
+                }
+            </script>
+        </h1>
+    </body>
+</html>

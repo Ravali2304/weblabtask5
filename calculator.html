@@ -1,0 +1,49 @@
+<html>
+    <body align = "center">
+        <h1>CALCULATOR</h1>
+        <form name="myform"  onsubmit="calculator()" >
+            <input type="text" id="num1" placeholder="Enter first number">
+            <select id="symbol" name="symbol">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+              </select>
+            <input type="text" id="num2" placeholder="Enter second number">
+            <input type="submit" value="submit">
+            <p id="result"></p>
+            <script>
+            function calculator() {
+                event.preventDefault();
+                var num1 = parseFloat(document.getElementById('num1').value);
+                var symbol = document.getElementById('symbol').value;
+                var num2 = parseFloat(document.getElementById('num2').value);
+                var result;
+                if (isNaN(num1) || isNaN(num2)) {
+                    result = "Please enter valid numbers";
+                } else {
+                    switch(symbol) {
+                        case '+':
+                            result = "The result is "+ (num1 + num2);
+                            break;
+                        case '-':
+                            result = "The result is "+ (num1 - num2);
+                            break;
+                        case '*':
+                            result = "The result is "+ (num1 * num2);
+                            break;
+                        case '/':
+                            if (num2 === 0) {
+                                result = "Cannot divide by zero";
+                            } else {
+                                result = "The result is "+ (num1 / num2);
+                            }
+                            break;
+                    }
+                }
+                document.getElementById('result').innerText = result;
+            }
+            </script>
+        </form>
+    </body>
+</html>
